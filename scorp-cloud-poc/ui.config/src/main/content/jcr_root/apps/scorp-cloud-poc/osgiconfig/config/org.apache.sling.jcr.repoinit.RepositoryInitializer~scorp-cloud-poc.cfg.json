@@ -1,0 +1,7 @@
+{
+    "scripts": [
+        "create path (sling:OrderedFolder) /content/dam/scorp-cloud-poc",
+        "create path (nt:unstructured) /content/dam/scorp-cloud-poc/jcr:content",
+        "set properties on /content/dam/scorp-cloud-poc/jcr:content\n  set cq:conf{String} to /conf/scorp-cloud-poc\n  set jcr:title{String} to \"Scorp POC Project\"\nend"
+    ]
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/scorp-cloud-poc" mode="merge"/>
+    <filter root="/content/scorp-cloud-poc" mode="merge"/>
+    <filter root="/content/dam/scorp-cloud-poc" mode="merge">
+        <exclude pattern="/content/dam/scorp-cloud-poc(/.*)?"/>
+        <include pattern="/content/dam/scorp-cloud-poc/jcr:content(/.*)?"/>
+    </filter>
+    <filter root="/content/dam/scorp-cloud-poc/asset.jpg" mode="merge"/>
+    <filter root="/content/experience-fragments/scorp-cloud-poc" mode="merge"/>
+</workspaceFilter>

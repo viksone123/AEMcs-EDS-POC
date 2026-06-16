@@ -1,0 +1,17 @@
+<sly data-sly-use.footer="com.scorp.core.models.FooterModel"/>
+
+<footer class="cmp-footer">
+
+    <p>${footer.footerText}</p>
+
+    <ul>
+
+        <li data-sly-repeat.link="${footer.footerLinks}">
+            <a href="${link.url}.html">
+                ${link.title}
+            </a>
+        </li>
+
+    </ul>
+
+</footer>

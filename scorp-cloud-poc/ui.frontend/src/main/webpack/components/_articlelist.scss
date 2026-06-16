@@ -1,0 +1,26 @@
+.cmp-article-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.cmp-article-card {
+    width: calc(50% - 20px);
+    box-sizing: border-box;
+}
+
+.cmp-article-card h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.cmp-article-card__description {
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.cmp-article-card__link {
+    text-decoration: none;
+    font-weight: 600;
+}

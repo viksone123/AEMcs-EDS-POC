@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/apps/scorp-cloud-poc/clientlibs"/>
+    <filter root="/apps/scorp-cloud-poc/components"/>
+    <filter root="/apps/scorp-cloud-poc/i18n"/>
+</workspaceFilter>

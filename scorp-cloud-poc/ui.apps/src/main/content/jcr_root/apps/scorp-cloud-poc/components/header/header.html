@@ -1,0 +1,28 @@
+<sly data-sly-use.header="com.scorp.core.models.HeaderModel"/>
+
+<header class="cmp-header">
+
+    <div class="cmp-header__logo">
+        <img src="${header.logo}" alt="Logo"/>
+    </div>
+
+    <nav class="cmp-header__nav">
+
+        <ul>
+
+            <li data-sly-repeat.link="${header.navigationLinks}">
+                <a href="${link.url}.html">
+                    ${link.title}
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <a href="${header.adaptiveFormPath}.html"
+       class="cmp-header__button">
+        ${header.buttonText}
+    </a>
+
+</header>
