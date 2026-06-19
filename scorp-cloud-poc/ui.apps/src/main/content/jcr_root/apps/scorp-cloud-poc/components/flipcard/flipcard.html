@@ -1,0 +1,39 @@
+<!--/* flipcard.html — no Java; reads the resource's properties directly */-->
+<sly data-sly-use.placeholderTemplate="core/wcm/components/commons/v1/templates.html"></sly>
+
+<!--/* Derive values with HTL expressions instead of a Sling Model */-->
+<sly data-sly-test.hasContent="${properties.frontTitle || properties.backText || properties.frontImage}"/>
+<sly data-sly-test.trigger="${properties.flipTrigger ? properties.flipTrigger : 'hover'}"/>
+<sly data-sly-test.altText="${properties.frontImageAlt ? properties.frontImageAlt : properties.frontTitle}"/>
+<sly data-sly-test.hasLink="${properties.linkUrl && properties.linkText}"/>
+
+<div data-sly-test="${hasContent}"
+     class="cmp-flipcard"
+     data-cmp-flip-trigger="${trigger}">
+    <div class="cmp-flipcard__inner"
+         tabindex="${trigger == 'click' ? '0' : ''}"
+         role="${trigger == 'click' ? 'button' : ''}"
+         aria-pressed="${trigger == 'click' ? 'false' : ''}">
+
+        <div class="cmp-flipcard__face cmp-flipcard__face--front">
+            <img class="cmp-flipcard__image"
+                 data-sly-test="${properties.frontImage}"
+                 src="${properties.frontImage}"
+                 alt="${altText}"
+                 loading="lazy"/>
+            <h3 class="cmp-flipcard__title"
+                data-sly-test="${properties.frontTitle}">${properties.frontTitle}</h3>
+        </div>
+
+        <div class="cmp-flipcard__face cmp-flipcard__face--back">
+            <div class="cmp-flipcard__text"
+                 data-sly-test="${properties.backText}">${properties.backText @ context='html'}</div>
+            <a class="cmp-flipcard__link"
+               data-sly-test="${hasLink}"
+               href="${properties.linkUrl}">${properties.linkText}</a>
+        </div>
+    </div>
+</div>
+
+<sly data-sly-test="${!hasContent}"
+     data-sly-call="${placeholderTemplate.placeholder @ isEmpty=true, classAppend='cmp-flipcard'}"></sly>

@@ -1,18 +1,18 @@
 <sly data-sly-use.model="com.scorp.core.models.ArticleListModel"/>
 
-<div class="cmp-article-list">
+<div class="article-container">
 
-    <div class="cmp-article-card"
+    <div class="article-card"
          data-sly-repeat.article="${model.articles}">
 
         <h2>${article.title}</h2>
 
-        <div class="cmp-article-card__description">
+        <div class="article-description">
             ${article.description @ context='html'}
         </div>
 
         <a href="${article.articleLink}.html"
-           class="cmp-article-card__link">
+           class="read-more-btn">
             Read More
         </a>
 

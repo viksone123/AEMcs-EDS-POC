@@ -1,26 +1,36 @@
-.cmp-article-list {
+.article-container {
     display: flex;
     flex-wrap: wrap;
     gap: 40px;
-    margin-bottom: 80px;
+    margin: 50px 0;
 }
 
-.cmp-article-card {
+.article-card {
     width: calc(50% - 20px);
     box-sizing: border-box;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    min-height: 300px;
+
+    display: flex;
+    flex-direction: column;
 }
 
-.cmp-article-card h2 {
-    font-size: 36px;
-    margin-bottom: 15px;
+.article-card h2 {
+    margin-bottom: 20px;
+    font-size: 32px;
 }
 
-.cmp-article-card__description {
+.article-description {
+    flex-grow: 1;
     line-height: 1.8;
-    margin-bottom: 15px;
+    font-size: 16px;
 }
 
-.cmp-article-card__link {
+.read-more-btn {
+    margin-top: 20px;
     text-decoration: none;
+    color: #0056b3;
     font-weight: 600;
 }

@@ -1,0 +1,91 @@
+.cmp-flipcard {
+  --flipcard-height: 18rem;
+  --flipcard-radius: 0.75rem;
+  --flipcard-front-bg: #1f2933;
+  --flipcard-back-bg: #bfc4cf;
+  --flipcard-text: #380606;
+
+  perspective: 1000px;
+  width: 100%;
+  max-width: 22rem;
+}
+
+.cmp-flipcard__inner {
+  position: relative;
+  width: 100%;
+  height: var(--flipcard-height);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-style: preserve-3d;
+  border-radius: var(--flipcard-radius);
+  cursor: pointer;
+  outline-offset: 4px;
+}
+
+/* Hover variant */
+.cmp-flipcard[data-cmp-flip-trigger="hover"]:hover .cmp-flipcard__inner,
+.cmp-flipcard[data-cmp-flip-trigger="hover"]:focus-within .cmp-flipcard__inner {
+  transform: rotateY(180deg);
+}
+
+/* Click variant — toggled by JS */
+.cmp-flipcard[data-cmp-flip-trigger="click"] .cmp-flipcard__inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.cmp-flipcard__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border-radius: var(--flipcard-radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  text-align: center;
+  color: var(--flipcard-text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.cmp-flipcard__face--front {
+  background: var(--flipcard-front-bg);
+}
+
+.cmp-flipcard__face--back {
+  background: var(--flipcard-back-bg);
+  transform: rotateY(180deg);
+}
+
+.cmp-flipcard__image {
+  width: 20rem;
+  height: 20rem;
+  object-fit: contain;
+}
+
+.cmp-flipcard__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.cmp-flipcard__text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.cmp-flipcard__link {
+  margin-top: 0.5rem;
+  color: var(--flipcard-text);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .cmp-flipcard__inner {
+    transition: none;
+  }
+}

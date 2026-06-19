@@ -2,27 +2,29 @@
 
 <header class="cmp-header">
 
-    <div class="cmp-header__logo">
-        <img src="${header.logo}" alt="Logo"/>
+    <div class="cmp-header-left">
+
+        <div class="cmp-header-logo">
+            <img src="${header.logo}" alt="Logo"/>
+        </div>
+
+        <nav class="cmp-header-nav">
+            <ul>
+                <li data-sly-repeat.link="${header.navigationLinks}">
+                    <a href="${link.url}.html">
+                        ${link.title}
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
     </div>
 
-    <nav class="cmp-header__nav">
-
-        <ul>
-
-            <li data-sly-repeat.link="${header.navigationLinks}">
-                <a href="${link.url}.html">
-                    ${link.title}
-                </a>
-            </li>
-
-        </ul>
-
-    </nav>
-
-    <a href="${header.adaptiveFormPath}.html"
-       class="cmp-header__button">
-        ${header.buttonText}
-    </a>
+    <div class="cmp-header-right">
+        <a href="${header.adaptiveFormPath}.html"
+           class="cmp-header-btn">
+            ${header.buttonText}
+        </a>
+    </div>
 
 </header>
